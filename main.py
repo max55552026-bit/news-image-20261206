@@ -76,11 +76,12 @@ FONT = {
 }
 
 # The canvas: one RGB bytearray, dark navy background.
-pix = bytearray(list(BG) * (W * H))
+# BG is a 3-tuple, so repeating it fills every pixel the same way.
+pix = bytearray(BG * (W * H))
 
 
 def set_px(x, y, rgb):
-    if 0 <= x < W and 0 <= y < H:
+ if 0 <= x < W and 0 <= y < H:
         i = (y * W + x) * 3
         pix[i:i + 3] = bytes(rgb)
 
